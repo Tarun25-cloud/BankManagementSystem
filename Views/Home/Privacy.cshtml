@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <p class="lead">
+                        Use this page to detail your site's privacy policy.
+                    </p>
+                    
+                    <h4>Information We Collect</h4>
+                    <p>
+                        This section describes the types of information we may collect from you or that you may provide 
+                        when you visit our website and our practices for collecting, using, maintaining, protecting, 
+                        and disclosing that information.
+                    </p>
+                    
+                    <h4>How We Use Your Information</h4>
+                    <ul>
+                        <li>To present our website and its contents to you</li>
+                        <li>To provide you with information, products, or services that you request from us</li>
+                        <li>To fulfill any other purpose for which you provide it</li>
+                        <li>To notify you about changes to our website or any products or services we offer</li>
+                    </ul>
+                    
+                    <h4>Data Security</h4>
+                    <p>
+                        We have implemented measures designed to secure your personal information from accidental loss 
+                        and from unauthorized access, use, alteration, and disclosure.
+                    </p>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h5>Last Updated</h5>
+                        <p class="mb-0">This privacy policy was last updated on @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a asp-controller="Home" asp-action="Contact" class="btn btn-primary">
+                            Contact Us for Privacy Questions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

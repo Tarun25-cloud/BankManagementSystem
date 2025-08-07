@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "About";
+}
+<h2>@ViewData["Title"]</h2>
+<h3>@ViewData["Message"]</h3>
+
+<div class="row">
+    <div class="col-md-8">
+        <h4>About Our Application</h4>
+        <p>
+            This is a sample ASP.NET Core MVC application demonstrating Razor pages and modern web development practices.
+            Our application showcases the power of server-side rendering with Razor syntax.
+        </p>
+        
+        <h5>Key Technologies Used:</h5>
+        <ul class="list-unstyled">
+            <li><i class="fas fa-check text-success me-2"></i>ASP.NET Core MVC</li>
+            <li><i class="fas fa-check text-success me-2"></i>Razor View Engine</li>
+            <li><i class="fas fa-check text-success me-2"></i>Bootstrap 5</li>
+            <li><i class="fas fa-check text-success me-2"></i>jQuery</li>
+            <li><i class="fas fa-check text-success me-2"></i>Entity Framework Core (Ready)</li>
+        </ul>
+        
+        <div class="alert alert-primary mt-4">
+            <h6>Development Features:</h6>
+            <ul class="mb-0">
+                <li>Strongly typed views with model binding</li>
+                <li>Tag helpers for cleaner HTML</li>
+                <li>Partial views for code reusability</li>
+                <li>Layout pages for consistent design</li>
+                <li>Client-side validation</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6>Quick Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-primary">@DateTime.Now.Year</h4>
+                        <small>Current Year</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">@DateTime.Now.DayOfYear</h4>
+                        <small>Day of Year</small>
+                    </div>
+                </div>
+                <hr>
+                <p class="small text-muted mb-0">
+                    Built with ❤️ using ASP.NET Core MVC
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

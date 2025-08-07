@@ -1,0 +1,66 @@
+@model RazorMvcApp.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">@Model.Title</h1>
+    <p class="lead">@Model.Message</p>
+    
+    <div class="row mt-4">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Application Features</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var feature in Model.Features)
+                        {
+                            <li class="list-group-item">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                @feature
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-6 mx-auto">
+            <div class="alert alert-info">
+                <h5>Current Server Time</h5>
+                <p class="mb-0">@Model.CurrentTime.ToString("dddd, MMMM dd, yyyy 'at' h:mm:ss tt")</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Get Started</h3>
+            <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+            
+            <div class="btn-group" role="group">
+                <a asp-controller="Home" asp-action="About" class="btn btn-primary">Learn More</a>
+                <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-secondary">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Custom JavaScript for the home page
+        $(document).ready(function() {
+            console.log('Home page loaded successfully!');
+            
+            // Add some interactive behavior
+            $('.list-group-item').hover(
+                function() { $(this).addClass('bg-light'); },
+                function() { $(this).removeClass('bg-light'); }
+            );
+        });
+    </script>
+}
