@@ -1,0 +1,155 @@
+@model TransferManagement.Models.TransferManagementViewModel
+@{
+    ViewData["Title"] = "Transfer Management - Initiate Fitment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="transfer-management-container">
+    <div class="header-section">
+        <div class="breadcrumb">
+            <i class="fas fa-home"></i>
+            <span>/</span>
+            <span>Initiate Fitment</span>
+        </div>
+        <div class="user-info">
+            <span>Areeba Naz (51571748)</span>
+            <span class="role">RM</span>
+        </div>
+    </div>
+
+    <h1 class="page-title">Transfer Management</h1>
+
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+        <div class="step @(Model.IsEmployeeDetailsComplete ? "completed" : (Model.CurrentStep == 1 ? "active" : ""))">
+            <div class="step-icon">
+                @if (Model.IsEmployeeDetailsComplete)
+                {
+                    <i class="fas fa-check"></i>
+                }
+            </div>
+            <span class="step-label">EMPLOYEE DETAILS</span>
+        </div>
+        
+        <div class="step @(Model.IsTravelDetailsComplete ? "completed" : (Model.CurrentStep == 2 ? "active" : ""))">
+            <div class="step-icon">
+                @if (Model.IsTravelDetailsComplete)
+                {
+                    <i class="fas fa-check"></i>
+                }
+            </div>
+            <span class="step-label">TRAVEL DETAILS</span>
+        </div>
+        
+        <div class="step @(Model.IsSkillRoleComplete ? "completed" : (Model.CurrentStep == 3 ? "active" : ""))">
+            <div class="step-icon">
+                @if (Model.IsSkillRoleComplete)
+                {
+                    <i class="fas fa-check"></i>
+                }
+            </div>
+            <span class="step-label">SKILL & ROLE</span>
+        </div>
+        
+        <div class="step @(Model.CurrentStep == 4 ? "active" : "")">
+            <div class="step-icon"></div>
+            <span class="step-label">DOCUMENTS & REMARKS</span>
+        </div>
+        
+        <div class="step @(Model.CurrentStep == 5 ? "active" : "")">
+            <div class="step-icon"></div>
+            <span class="step-label">PREVIEW</span>
+        </div>
+    </div>
+
+    <!-- Form Content -->
+    <form asp-action="InitiateFitment" asp-controller="Transfer" method="post" enctype="multipart/form-data" class="transfer-form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CurrentStep" />
+        <input type="hidden" asp-for="IsEmployeeDetailsComplete" />
+        <input type="hidden" asp-for="IsTravelDetailsComplete" />
+        <input type="hidden" asp-for="IsSkillRoleComplete" />
+
+        @if (Model.CurrentStep == 4)
+        {
+            <!-- Documents & Remarks Section -->
+            <div class="form-section documents-section">
+                <div class="upload-section">
+                    <div class="upload-item">
+                        <label class="upload-label">Form 1196</label>
+                        <div class="upload-area">
+                            <input type="file" asp-for="Form1196" class="file-input" accept=".pdf,.doc,.docx" />
+                            <div class="upload-placeholder">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-item">
+                        <label class="upload-label">Resume</label>
+                        <div class="upload-area">
+                            <input type="file" asp-for="Resume" class="file-input" accept=".pdf,.doc,.docx" />
+                            <div class="upload-placeholder">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="remarks-section">
+                    <label for="OverallRemarks" class="remarks-label">Overall Remarks</label>
+                    <textarea asp-for="OverallRemarks" class="remarks-textarea" placeholder="Enter Remarks"></textarea>
+                    <div class="character-note">
+                        Note : Special characters not allowed <em>except</em> : @ - _ ( ) [ ] % ;
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button type="submit" name="action" value="back" class="btn btn-secondary">BACK</button>
+            <button type="submit" name="action" value="draft" class="btn btn-draft">DRAFT</button>
+            <button type="submit" name="action" value="next" class="btn btn-primary">NEXT</button>
+        </div>
+    </form>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // File upload handling
+        document.querySelectorAll('.file-input').forEach(input => {
+            input.addEventListener('change', function(e) {
+                const placeholder = this.nextElementSibling;
+                if (this.files.length > 0) {
+                    placeholder.innerHTML = `<i class="fas fa-file"></i><span>${this.files[0].name}</span>`;
+                    placeholder.classList.add('file-selected');
+                } else {
+                    placeholder.innerHTML = `<i class="fas fa-upload"></i><span>Upload</span>`;
+                    placeholder.classList.remove('file-selected');
+                }
+            });
+        });
+
+        // Character count and validation for remarks
+        const remarksTextarea = document.querySelector('.remarks-textarea');
+        if (remarksTextarea) {
+            remarksTextarea.addEventListener('input', function(e) {
+                // Remove special characters except allowed ones
+                const allowedPattern = /[^a-zA-Z0-9@\-_()[\]%; \n\r]/g;
+                if (allowedPattern.test(this.value)) {
+                    this.value = this.value.replace(allowedPattern, '');
+                }
+            });
+        }
+    </script>
+}
